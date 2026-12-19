@@ -1,0 +1,66 @@
+[project]
+dynamic = ["version"]
+name = "ntgcalls"
+description = "A Native Implementation of Telegram Calls in a seamless way."
+readme = "README.md"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+classifiers = [
+    'Programming Language :: Python :: 3',
+    'Programming Language :: Python :: 3 :: Only',
+    'Programming Language :: Python :: 3.10',
+    'Programming Language :: Python :: 3.11',
+    'Programming Language :: Python :: 3.12',
+    'Programming Language :: Python :: 3.13',
+    'Programming Language :: Python :: 3.14',
+    'Programming Language :: Python :: 3.15',
+    'Programming Language :: Python :: Implementation :: CPython',
+    'Programming Language :: Python :: Free Threading',
+    'Programming Language :: Python :: Free Threading :: 3 - Stable'
+]
+authors = [
+    {name = "Lauren Iraci", email = "iraci.lauren@gmail.com"},
+]
+keywords = [
+    "audio", "python", "library", "video", "telegram", "stream",
+    "ffmpeg", "cpp", "webrtc", "voice-chat", "voip", "group-chat",
+    "video-calls", "calls", "video-chat", "pytgcalls", "ntgcalls",
+    "tgcalls", "py-tgcalls",
+]
+requires-python = ">=3.10"
+
+[build-system]
+requires = ["setuptools", "wheel", "ninja; sys_platform == 'win32'"]
+build-backend = "setuptools.build_meta"
+
+[project.urls]
+Homepage = "https://pytgcalls.github.io/"
+Repository = "https://github.com/pytgcalls/ntgcalls.git"
+Documentation = "https://pytgcalls.github.io/NTgCalls"
+Changelog = "https://pytgcalls.github.io/PyTgCalls/Changelogs"
+
+[project.optional-dependencies]
+test = ['pytest>=6.0']
+
+[tool.setuptools]
+packages = []
+
+[tool.codespell]
+ignore-words-list = "intoto,renderd"
+
+[tool.ruff]
+line-length = 79
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP"]
+
+[tool.ruff.lint.isort]
+force-single-line = true
+
+[tool.ruff.format]
+quote-style = "single"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.6.2",
+]

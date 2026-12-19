@@ -1,0 +1,52 @@
+name: Build CLang Image
+permissions:
+  contents: read
+on:
+  workflow_dispatch:
+    inputs:
+      use-blacksmith:
+        description: 'Use Blacksmith runners (faster builds)'
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  build:
+    runs-on: ${{ matrix.platform.host }}
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        platform:
+          - name: x86_64
+            host: ${{ inputs.use-blacksmith == true && 'blacksmith-8vcpu-ubuntu-2404' || 'ubuntu-latest' }}
+            gcc_suffix: manylinux
+          - name: arm64
+            host: ${{ inputs.use-blacksmith == true && 'blacksmith-8vcpu-ubuntu-2404-arm' || 'ubuntu-24.04-arm' }}
+            gcc_suffix: manylinux
+          - name: x86_64
+            host: ${{ inputs.use-blacksmith == true && 'blacksmith-8vcpu-ubuntu-2404' || 'ubuntu-latest' }}
+            gcc_suffix: muslinux
+          - name: arm64
+            host: ${{ inputs.use-blacksmith == true && 'blacksmith-8vcpu-ubuntu-2404-arm' || 'ubuntu-24.04-arm' }}
+            gcc_suffix: muslinux
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: docker
+          file: docker/Clang.${{ matrix.platform.gcc_suffix }}.${{ matrix.platform.name }}.dockerfile
+          push: true
+          tags: ghcr.io/${{ github.repository }}/${{ matrix.platform.gcc_suffix }}-${{ matrix.platform.name }}:latest
