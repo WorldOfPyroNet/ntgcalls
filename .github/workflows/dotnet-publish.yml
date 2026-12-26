@@ -39,7 +39,7 @@ jobs:
         run: dotnet pack targets/dotnet/NTgCalls/NTgCalls.csproj -c Release -o nupkg
 
       - name: Upload .nupkg artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: NTgCalls-nupkg
           path: nupkg/*
